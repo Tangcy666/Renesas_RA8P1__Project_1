@@ -1,0 +1,15 @@
+{
+  "input_scale": 0.03136763349175453,
+  "input_zero_point": 9,
+  "output_scale": 0.00390625,
+  "output_zero_point": -128,
+  "classes": [
+    "alarm",
+    "break",
+    "guandeng",
+    "help",
+    "kaideng",
+    "silence",
+    "unknown"
+  ]
+}

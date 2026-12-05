@@ -1,0 +1,8 @@
+ra/arm/CMSIS-NN/Source/FullyConnectedFunctions/arm_fully_connected_get_buffer_sizes_s8.o: \
+  ..\ra\arm\CMSIS-NN\Source\FullyConnectedFunctions\arm_fully_connected_get_buffer_sizes_s8.c \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nnfunctions.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nn_math_types.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nn_types.h
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nnfunctions.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nn_math_types.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-NN\Include\arm_nn_types.h:

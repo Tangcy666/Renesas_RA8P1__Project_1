@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="bg-decoration">
+    <view class="glow glow-1"></view>
+    <view class="glow glow-2"></view>
+  </view>
+
+  <view class="header">
+    <text class="title">事件查看</text>
+    <view class="title-underline"></view>
+  </view>
+
+  <view class="toolbar" wx:if="{{alarms.length > 0}}">
+    <text class="count-text">共 {{alarms.length}} 条事件</text>
+    <view class="clear-btn" bindtap="clearAll">清空</view>
+  </view>
+
+  <view class="empty-state" wx:if="{{alarms.length === 0}}">
+    <view class="empty-icon">
+      <text class="empty-emoji">✓</text>
+    </view>
+    <text class="empty-title">暂无事件记录</text>
+    <text class="empty-desc">跌倒等事件将在此显示</text>
+  </view>
+
+  <view class="event-list" wx:else>
+    <view class="event-card event-{{item.type}}" wx:for="{{alarms}}" wx:key="time">
+      <view class="event-left">
+        <view class="event-icon-wrap icon-{{item.type}}">
+          <text class="event-icon-text">{{item.type === 'gas_leak' ? '🔥' : (item.type === 'fire' ? '🔥' : (item.type === 'alarm' ? '🚨' : (item.type === 'break' ? '💥' : (item.type === 'move' ? '📦' : (item.type === 'light_high' ? '☀' : (item.type === 'temp_outside' ? '🌡' : (item.type === 'sos' ? '🆘' : '⚠')))))))}}</text>
+        </view>
+        <view class="event-info">
+          <text class="event-text">{{item.text}}</text>
+          <text class="event-type">类型: {{item.content}}</text>
+        </view>
+      </view>
+      <text class="event-time">{{item.time}}</text>
+    </view>
+  </view>
+
+  <view class="fetch-bar">
+    <button class="fetch-btn {{fetching ? 'fetching' : ''}}" bindtap="onFetchEvents" disabled="{{fetching}}">{{fetching ? '请求中...' : '获取设备存储的事件'}}</button>
+  </view>
+</view>

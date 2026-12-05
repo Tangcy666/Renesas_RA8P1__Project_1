@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    [
+      "serving_default_keras_tensor_0",
+      [
+        "1",
+        "98",
+        "40",
+        "1"
+      ],
+      "Int8"
+    ]
+  ],
+  "outputs": [
+    [
+      "StatefulPartitionedCall_1_0_70044",
+      [
+        "1",
+        "7"
+      ],
+      "Int8"
+    ]
+  ]
+}

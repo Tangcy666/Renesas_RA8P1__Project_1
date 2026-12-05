@@ -1,0 +1,16 @@
+collapse/module.arm.cmsis.dsp.1423759867=false
+collapse/module.arm.cmsis.dsp.711533965=false
+collapse/module.arm.cmsis.nn.638460070=false
+collapse/module.arm.ethosu.profiler.144012915=false
+collapse/module.driver.i2c_on_iic_master.387784493=false
+collapse/module.driver.i2c_on_iic_master.843762818=false
+collapse/module.driver.i2s_on_ssi.1142926263=false
+collapse/module.driver.ospi_on_ospi_b.1203015007=false
+collapse/module.driver.spi_on_sci_b_spi.728837921=false
+collapse/module.driver.uart_on_sci_b_uart.1660658551=false
+collapse/module.driver.uart_on_sci_b_uart.1903219515=false
+collapse/module.google.tflm.core.lib.1360155561=false
+collapse/module.google.tflm.kernel.cmsis.nn.501686559=false
+collapse/module.google.tflm.kernel.ethosu.943272287=false
+collapse/module.middleware.rm_ethosu.1505481267=false
+eclipse.preferences.version=1

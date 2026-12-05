@@ -1,0 +1,82 @@
+2026-07-02 21:52:31,847 [INFO] (check_requirements.py #28, load_requirements): 📥 Downloading requirements from https://Tool-support.renesas.com/tool-support/Zoo/MCT/requirements.txt
+2026-07-02 21:52:31,851 [DEBUG] (connectionpool.py #1062, _new_conn): Starting new HTTPS connection (1): tool-support.renesas.com:443
+2026-07-02 21:52:32,708 [DEBUG] (connectionpool.py #544, _make_request): https://tool-support.renesas.com:443 "GET /tool-support/Zoo/MCT/requirements.txt HTTP/1.1" 200 None
+2026-07-02 21:52:32,714 [INFO] (check_requirements.py #58, check_requirements): mera: VERSION MISMATCH (installed 2.6.0+pkg.4513, required 2.6.0+pkg.4815)
+2026-07-02 21:52:32,714 [INFO] (check_requirements.py #19, install_package): ➡️ Installing: https://github.com/renesas/ruhmi-framework-mcu/raw/refs/tags/Release-2026-06-19/install/mera-2.6.0+pkg.4815-cp310-cp310-win_amd64.whl
+Collecting mera==2.6.0+pkg.4815
+  Downloading https://github.com/renesas/ruhmi-framework-mcu/raw/refs/tags/Release-2026-06-19/install/mera-2.6.0+pkg.4815-cp310-cp310-win_amd64.whl (24.5 MB)
+                                             0.1/24.5 MB 328.2 kB/s eta 0:01:15
+ERROR: Exception:
+Traceback (most recent call last):
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\urllib3\response.py", line 438, in _error_catcher
+    yield
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\urllib3\response.py", line 519, in read
+    data = self._fp.read(amt) if not fp_closed else b""
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\cachecontrol\filewrapper.py", line 90, in read
+    data = self.__fp.read(amt)
+  File "D:\Python\Python310\lib\http\client.py", line 465, in read
+    s = self.fp.read(amt)
+  File "D:\Python\Python310\lib\socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "D:\Python\Python310\lib\ssl.py", line 1274, in recv_into
+    return self.read(nbytes, buffer)
+  File "D:\Python\Python310\lib\ssl.py", line 1130, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\cli\base_command.py", line 167, in exc_logging_wrapper
+    status = run_func(*args)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\cli\req_command.py", line 205, in wrapper
+    return func(self, options, args)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\commands\install.py", line 339, in run
+    requirement_set = resolver.resolve(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 75, in resolve
+    collected = self.factory.collect_root_requirements(root_reqs)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 506, in collect_root_requirements
+    req = self._make_requirement_from_install_req(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 468, in _make_requirement_from_install_req
+    cand = self._make_candidate_from_link(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 215, in _make_candidate_from_link
+    self._link_candidate_cache[link] = LinkCandidate(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 288, in __init__
+    super().__init__(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 158, in __init__
+    self.dist = self._prepare()
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 227, in _prepare
+    dist = self._prepare_distribution()
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 299, in _prepare_distribution
+    return preparer.prepare_linked_requirement(self._ireq, parallel_builds=True)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\operations\prepare.py", line 487, in prepare_linked_requirement
+    return self._prepare_linked_requirement(req, parallel_builds)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\operations\prepare.py", line 532, in _prepare_linked_requirement
+    local_file = unpack_url(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\operations\prepare.py", line 214, in unpack_url
+    file = get_http_url(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\operations\prepare.py", line 94, in get_http_url
+    from_path, content_type = download(link, temp_dir.path)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\network\download.py", line 146, in __call__
+    for chunk in chunks:
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\cli\progress_bars.py", line 304, in _rich_progress_bar
+    for chunk in iterable:
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_internal\network\utils.py", line 63, in response_chunks
+    for chunk in response.raw.stream(
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\urllib3\response.py", line 576, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\urllib3\response.py", line 512, in read
+    with self._error_catcher():
+  File "D:\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\pip\_vendor\urllib3\response.py", line 443, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.")
+pip._vendor.urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='raw.githubusercontent.com', port=443): Read timed out.
+WARNING: You are using pip version 22.0.4; however, version 26.1.2 is available.
+You should consider upgrading via the 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Scripts\python.exe -m pip install --upgrade pip' command.
+2026-07-02 21:52:56,005 [ERROR] (check_requirements.py #24, install_package): ❌ Failed to install https://github.com/renesas/ruhmi-framework-mcu/raw/refs/tags/Release-2026-06-19/install/mera-2.6.0+pkg.4815-cp310-cp310-win_amd64.whl
+2026-07-02 21:52:56,007 [INFO] (check_requirements.py #56, check_requirements): mera_visualizer: INSTALLED (2.5.0+mcuv4)
+2026-07-02 21:52:56,008 [INFO] (check_requirements.py #75, check_requirements): onnx==1.17.0: OK
+2026-07-02 21:52:56,010 [INFO] (check_requirements.py #75, check_requirements): tflite==2.18.0: OK
+[INFO] Success to execute the command
+Exit code: 1

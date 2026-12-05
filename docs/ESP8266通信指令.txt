@@ -1,0 +1,43 @@
+{"cmd":"env","temp":28.2,"humi":53.1,"light":41,"gas":35}
+
+{"cmd":"event","content":"fall"}
+gas_leak
+fire
+fall	检测到跌倒
+gas_leak	检测到可燃气体或烟雾
+fire	检测到火灾
+alarm	检测到呼救和报警声
+{"cmd":"event","content":"gas_leak","time":"20260606 14:13:12"}
+{"cmd":"event","content":"alarm","time":"20260606 14:13:12"}
+{"cmd":"event","content":"break","time":"20260606 14:13:12"}
+{"cmd":"event","content":"move","time":"20260606 14:13:12"}
+
+fall	检测到跌倒
+gas_leak	检测到可燃气体或烟雾
+fire	检测到火灾
+alarm	检测到呼救和报警声
+break 检测到玻璃破损声
+move 检测到设备被移动
+light_high 检测到光照异常高,影响摄像头正常工作
+SOS 检测到紧急求救信号
+
+{"cmd":"jpeg","data_len":1,"content":"十六进制数据","time":"20260606 14:13:12"}
+{"cmd":"jpeg","frame_index":0,"frame_total":3,"frame_len":1000, "data_len_total":1322,"time":"20260606 14:13:12","content":"原始十六进制数据"}
+
+{\"cmd\":\"jpeg\",\"frame_index\":%u,\"frame_total\":%u,\"frame_len\":%u,\"data_len_total\":%u,\"content\":\""
+{
+  "cmd": "Up_Time",
+  "up_time": 5
+}
+
+{
+  "cmd": "THR",
+  "temp_L": 20.0,
+  "temp_H": 35.0,
+  "gas_H": 100,
+  "temp_fire":50.0
+}
+
+get.Config
+get.event
+set.clean

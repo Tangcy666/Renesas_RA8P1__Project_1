@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/data/data",
+    "pages/settings/settings",
+    "pages/env-data/env-data",
+    "pages/event-list/event-list",
+    "pages/image-view/image-view",
+    "pages/mqtt-debug/mqtt-debug",
+    "pages/threshold/threshold",
+    "pages/update-interval/update-interval",
+    "pages/device-config/device-config",
+    "pages/message-send/message-send"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "多模态居家安全监护系统",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "backgroundColor": "#1a1a2e"
+  },
+  "tabBar": {
+    "color": "#8899aa",
+    "selectedColor": "#1296db",
+    "borderStyle": "black",
+    "backgroundColor": "#16213e",
+    "list": [
+      {
+        "pagePath": "pages/data/data",
+        "iconPath": "images/data.png",
+        "selectedIconPath": "images/data-active.png",
+        "text": "数据"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "iconPath": "images/settings.png",
+        "selectedIconPath": "images/settings-active.png",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,93 @@
+<view class="container">
+  <view class="bg-decoration">
+    <view class="glow glow-1"></view>
+    <view class="glow glow-2"></view>
+    <view class="glow glow-3"></view>
+    <view class="wave wave-1"></view>
+    <view class="wave wave-2"></view>
+  </view>
+
+  <view class="header">
+    <text class="title">图像查看</text>
+    <view class="title-underline"></view>
+  </view>
+
+  <view class="status-bar">
+    <view class="status-left">
+      <view class="dot {{connected ? 'online' : 'offline'}}"></view>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+    <view class="action-group">
+      <view class="capture-btn err-btn {{loading ? 'loading' : ''}}" bindtap="onCapture">
+        <text class="capture-icon">{{loading ? '⏳' : '🚨'}}</text>
+        <text class="capture-text">{{loading ? '获取中' : '异常图像'}}</text>
+      </view>
+      <view class="capture-btn snap-btn {{snapshotLoading ? 'loading' : ''}}" bindtap="onSnapshot">
+        <text class="capture-icon">{{snapshotLoading ? '⏳' : '📸'}}</text>
+        <text class="capture-text">{{snapshotLoading ? '抓拍中' : '抓拍'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帧接收进度 -->
+  <view class="frame-progress" wx:if="{{receiving}}">
+    <view class="progress-info">
+      <text class="progress-text">接收图像 {{frameProgress}}/{{frameTotal}} 帧</text>
+      <text class="progress-percent">{{framePercent}}%</text>
+    </view>
+    <view class="progress-bar-wrap">
+      <view class="progress-bar-fill" style="width: {{framePercent}}%"></view>
+    </view>
+  </view>
+
+  <!-- 最新图像 -->
+  <view class="latest-card" wx:if="{{latest}}">
+    <view class="card-shimmer"></view>
+    <view class="latest-header">
+      <view class="latest-tag">
+        <text class="tag-dot"></text>
+        <text class="tag-text">最新</text>
+      </view>
+      <text class="latest-time">{{latest.time}}</text>
+    </view>
+    <view class="latest-image-wrap" bindtap="onPreview" data-index="-1">
+      <image class="latest-image" src="{{latest.src}}" mode="aspectFit" show-menu-by-longpress="true" />
+      <view class="latest-overlay">
+        <text class="zoom-hint">点击查看大图</text>
+      </view>
+    </view>
+    <view class="latest-actions">
+      <view class="action-btn" bindtap="onSave" data-src="{{latest.src}}">
+        <text class="action-icon">💾</text>
+        <text class="action-text">保存</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!latest}}">
+    <view class="empty-icon">
+      <text class="empty-emoji">📷</text>
+    </view>
+    <text class="empty-title">暂无图像</text>
+    <text class="empty-desc">点击右上角"抓拍"请求设备上传图像</text>
+  </view>
+
+  <!-- 历史图像 -->
+  <view class="history-section" wx:if="{{images.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">历史图像</text>
+      <text class="section-count">共 {{images.length}} 张</text>
+      <view class="clear-btn" bindtap="onClear">清空</view>
+    </view>
+
+    <view class="history-grid">
+      <view class="history-item" wx:for="{{images}}" wx:key="sortTs" bindtap="onPreview" data-index="{{index}}">
+        <image class="history-image" src="{{item.src}}" mode="aspectFill" lazy-load="true" />
+        <view class="history-mask">
+          <text class="history-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

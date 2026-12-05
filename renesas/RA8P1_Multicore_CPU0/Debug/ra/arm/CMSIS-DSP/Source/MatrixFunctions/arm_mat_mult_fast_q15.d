@@ -1,0 +1,16 @@
+ra/arm/CMSIS-DSP/Source/MatrixFunctions/arm_mat_mult_fast_q15.o: \
+  ..\ra\arm\CMSIS-DSP\Source\MatrixFunctions\arm_mat_mult_fast_q15.c \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\matrix_functions.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\arm_math_types.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS_6\CMSIS\Core\Include\cmsis_compiler.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS_6\CMSIS\Core\Include\cmsis_clang.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\arm_math_memory.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\none.h \
+  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\utils.h
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\matrix_functions.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\arm_math_types.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS_6\CMSIS\Core\Include\cmsis_compiler.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS_6\CMSIS\Core\Include\cmsis_clang.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\arm_math_memory.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\none.h:
+E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\ra\arm\CMSIS-DSP\Include\dsp\utils.h:

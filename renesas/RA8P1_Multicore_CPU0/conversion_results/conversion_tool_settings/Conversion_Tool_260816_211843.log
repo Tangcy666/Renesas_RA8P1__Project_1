@@ -1,0 +1,139 @@
+2026-08-16 21:17:42,949 [INFO] (check_requirements.py #28, load_requirements): 📥 Downloading requirements from https://Tool-support.renesas.com/tool-support/Zoo/MCT/requirements.txt
+2026-08-16 21:17:42,953 [DEBUG] (connectionpool.py #1062, _new_conn): Starting new HTTPS connection (1): tool-support.renesas.com:443
+2026-08-16 21:17:43,404 [DEBUG] (connectionpool.py #544, _make_request): https://tool-support.renesas.com:443 "GET /tool-support/Zoo/MCT/requirements.txt HTTP/1.1" 200 None
+2026-08-16 21:17:43,409 [INFO] (check_requirements.py #56, check_requirements): mera: INSTALLED (2.6.0+pkg.4815)
+2026-08-16 21:17:43,411 [INFO] (check_requirements.py #56, check_requirements): mera_visualizer: INSTALLED (2.5.0+mcuv4)
+2026-08-16 21:17:43,412 [INFO] (check_requirements.py #75, check_requirements): onnx==1.17.0: OK
+2026-08-16 21:17:43,414 [INFO] (check_requirements.py #75, check_requirements): tflite==2.18.0: OK
+[INFO] Success to execute the command
+Exit code: 0
+CMD:[E:/Renesas_Workspace/.metadata/.plugins/com.renesas.ai.translator/py.bat E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/.settings/.plugin/com.renesas.ai.translator/renesas_aicompiler_caller/cli.py comm get_model_info --framework tflite --input_model E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite --output_shape_dict_jsonpath E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_input_shape.json --output_model_info_jsonpath E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_model_info.json --accelerator_type ethos-u55 ]
+2026-08-16 21:18:03,024 [INFO] (environment_check.py #288, exec_environment_check): Execute environment check ...
+2026-08-16 21:18:03,409 [DEBUG] (__init__.py #342, wrapper): matplotlib data path: D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\matplotlib\mpl-data
+2026-08-16 21:18:03,414 [DEBUG] (__init__.py #342, wrapper): CONFIGDIR=C:\Users\22474\.matplotlib
+2026-08-16 21:18:03,416 [DEBUG] (__init__.py #1560, <module>): interactive is False
+2026-08-16 21:18:03,416 [DEBUG] (__init__.py #1561, <module>): platform is win32
+2026-08-16 21:18:03,457 [DEBUG] (__init__.py #342, wrapper): CACHEDIR=C:\Users\22474\.matplotlib
+2026-08-16 21:18:03,459 [DEBUG] (font_manager.py #1635, _load_fontmanager): Using fontManager instance from C:\Users\22474\.matplotlib\fontlist-v390.json
+2026-08-16 21:18:04,177 [INFO] (environment_check.py #206, _check_python_deps_for_windows): mera version 2.6.0+pkg.4815 released on 2026-03-05
+2026-08-16 21:18:04,178 [INFO] (environment_check.py #192, _check_python_package_and_version): 'mera' version 2.6.0+pkg.4815 is installed.
+2026-08-16 21:18:04,181 [INFO] (environment_check.py #192, _check_python_package_and_version): 'ethos-u-vela' version 4.2.0 is installed.
+2026-08-16 21:18:04,182 [INFO] (environment_check.py #192, _check_python_package_and_version): 'tflite' version 2.18.0 is installed.
+2026-08-16 21:18:04,185 [INFO] (environment_check.py #192, _check_python_package_and_version): 'onnx' version 1.17.0 is installed.
+2026-08-16 21:18:04,187 [INFO] (environment_check.py #192, _check_python_package_and_version): 'typing_extensions' version 4.15.0 is installed.
+2026-08-16 21:18:04,224 [INFO] (get_model_info.py #523, main): [Parsing input model node start...]
+2026-08-16 21:18:04,224 [INFO] (get_model_info.py #422, make_shape_dict_from_model): Make shape_dict from model.
+2026-08-16 21:18:04,530 [INFO] (get_model_info.py #378, get_tflite_shape_dict): tflite_shape_dict: {'serving_default_keras_tensor:0': (1, 98, 40, 1)}
+2026-08-16 21:18:04,530 [INFO] (get_model_info.py #384, get_tflite_shape_dict): shape_dict: {'serving_default_keras_tensor:0': [1, 98, 40, 1]}
+2026-08-16 21:18:04.594025: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-08-16 21:18:05.867209: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-08-16 21:18:06,042 [DEBUG] (tpu_cluster_resolver.py #34, <module>): Falling back to TensorFlow client; we recommended you install the Cloud TPU client directly with pip install cloud-tpu-client.
+2026-08-16 21:18:06,590 [DEBUG] (__init__.py #47, <module>): Creating converter from 7 to 5
+2026-08-16 21:18:06,590 [DEBUG] (__init__.py #47, <module>): Creating converter from 5 to 7
+2026-08-16 21:18:06,590 [DEBUG] (__init__.py #47, <module>): Creating converter from 7 to 5
+2026-08-16 21:18:06,591 [DEBUG] (__init__.py #47, <module>): Creating converter from 5 to 7
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #221, is_tflite_quantized): === Input Details ===
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #223, is_tflite_quantized): Input tensor 0:
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #224, is_tflite_quantized):   name: serving_default_keras_tensor:0
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #225, is_tflite_quantized):   index: 0
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #226, is_tflite_quantized):   shape: [ 1 98 40  1]
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #227, is_tflite_quantized):   dtype: <class 'numpy.int8'>
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #229, is_tflite_quantized):   quantization (deprecated)_soon): (0.03136763349175453, 9)
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #230, is_tflite_quantized):   quantization_parameters: {'scales': array([0.03136763], dtype=float32), 'zero_points': array([9]), 'quantized_dimension': 0}
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #231, is_tflite_quantized):   sparsity_parameters: {}
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #233, is_tflite_quantized): === Output Details ===
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #235, is_tflite_quantized): Output tensor 0:
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #236, is_tflite_quantized):   name: StatefulPartitionedCall_1:0
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #237, is_tflite_quantized):   index: 45
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #238, is_tflite_quantized):   shape: [1 7]
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #239, is_tflite_quantized):   dtype: <class 'numpy.int8'>
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #241, is_tflite_quantized):   quantization (deprecated_soon): (0.00390625, -128)
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #242, is_tflite_quantized):   quantization_parameters: {'scales': array([0.00390625], dtype=float32), 'zero_points': array([-128]), 'quantized_dimension': 0}
+2026-08-16 21:18:07,963 [INFO] (get_model_info.py #243, is_tflite_quantized):   sparsity_parameters: {}
+2026-08-16 21:18:07,965 [INFO] (get_model_info.py #504, write_dict2json): Write dictionary to json file.
+2026-08-16 21:18:07,966 [INFO] (get_model_info.py #504, write_dict2json): Write dictionary to json file.
+2026-08-16 21:18:07,967 [INFO] (get_model_info.py #537, main): [Parsing input model node finished]
+Variable container does not have anything...
+[INFO] Success to execute the command
+CMD:[E:/Renesas_Workspace/.metadata/.plugins/com.renesas.ai.translator/py.bat E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/.settings/.plugin/com.renesas.ai.translator/renesas_aicompiler_caller/cli.py ruhmi deploy --framework quantized --input_model E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite --output_dir E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/converted --optimization_mode 0 --memory_mode 1 --mera_options  --vela_options  --shape_dict_json E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_input_shape.json ]
+2026-08-16 21:18:40,589 [INFO] (environment_check.py #288, exec_environment_check): Execute environment check ...
+2026-08-16 21:18:40,975 [DEBUG] (__init__.py #342, wrapper): matplotlib data path: D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\lib\site-packages\matplotlib\mpl-data
+2026-08-16 21:18:40,982 [DEBUG] (__init__.py #342, wrapper): CONFIGDIR=C:\Users\22474\.matplotlib
+2026-08-16 21:18:40,983 [DEBUG] (__init__.py #1560, <module>): interactive is False
+2026-08-16 21:18:40,985 [DEBUG] (__init__.py #1561, <module>): platform is win32
+2026-08-16 21:18:41,026 [DEBUG] (__init__.py #342, wrapper): CACHEDIR=C:\Users\22474\.matplotlib
+2026-08-16 21:18:41,029 [DEBUG] (font_manager.py #1635, _load_fontmanager): Using fontManager instance from C:\Users\22474\.matplotlib\fontlist-v390.json
+2026-08-16 21:18:41,648 [INFO] (environment_check.py #206, _check_python_deps_for_windows): mera version 2.6.0+pkg.4815 released on 2026-03-05
+2026-08-16 21:18:41,649 [INFO] (environment_check.py #192, _check_python_package_and_version): 'mera' version 2.6.0+pkg.4815 is installed.
+2026-08-16 21:18:41,650 [INFO] (environment_check.py #192, _check_python_package_and_version): 'ethos-u-vela' version 4.2.0 is installed.
+2026-08-16 21:18:41,652 [INFO] (environment_check.py #192, _check_python_package_and_version): 'tflite' version 2.18.0 is installed.
+2026-08-16 21:18:41,653 [INFO] (environment_check.py #192, _check_python_package_and_version): 'onnx' version 1.17.0 is installed.
+2026-08-16 21:18:41,655 [INFO] (environment_check.py #192, _check_python_package_and_version): 'typing_extensions' version 4.15.0 is installed.
+2026-08-16 21:18:41,681 [INFO] (deploy_model.py #335, main): Arguments: Namespace(framework='quantized', input_model='E:\\Renesas_Workspace\\RA8P1\\RA8P1_Test\\ds_cnn_model_int8.tflite', output_dir='E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/converted', shape_dict_json='E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_input_shape.json', optimization_mode=0, memory_mode=1, use_only_cpu=False, weight_loc=0, ethos_configuration_filepath=None, mera_options='', vela_options='')
+2026-08-16 21:18:41,681 [INFO] (deploy_model.py #336, main): Mera options: Namespace(target='mcu', enable_ospi=False, enable_ref_data=True, suffix='', use_x86=False, args=[])
+2026-08-16 21:18:41,681 [INFO] (deploy_model.py #337, main): Vela options: Namespace(sys_config='RA8P1', accel_config='ethos-u55-256', verbose_all=False, args=[])
+Variable container does not have anything...
+2026-08-16 21:18:41,682 [INFO] (deploy_model.py #361, main): Targeting MCU on ALT2 
+2026-08-16 21:18:41,682 [INFO] (deploy_model.py #294, compile_mera): 
+Deploying MERA model ...
+2026-08-16 21:18:41,685 [DEBUG] (deploy_project.py #241, pushd): (pushd) Running in model
+2026-08-16 21:18:41,690 [DEBUG] (utils.py #22, cmd): Running command 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\fe_tflite_cli --io_desc_input E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite --io_desc_result C:\Users\22474\AppData\Local\Temp\tmpsie8lbpm\tempfile'
+2026-08-16 21:18:41,759 [DEBUG] (deploy_project.py #208, save_artifact): Saved json artifact 'input_desc.json' into E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\model
+2026-08-16 21:18:41,760 [DEBUG] (deploy_project.py #248, popd): (popd) cwd is now E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted
+2026-08-16 21:18:41,760 [INFO] (deploy.py #309, deploy):  *** mera v2.6.0+pkg.4815 ***
+2026-08-16 21:18:41,760 [INFO] (deploy.py #310, deploy): Starting deployment of model 'ds_cnn_model_int8'...
+2026-08-16 21:18:41,760 [DEBUG] (deploy_project.py #241, pushd): (pushd) Running in build
+2026-08-16 21:18:41,760 [DEBUG] (deploy_project.py #241, pushd): (pushd) Running in MCU
+2026-08-16 21:18:41,762 [DEBUG] (deploy_project.py #208, save_artifact): Saved json artifact 'deploy_cfg.json' into E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU
+2026-08-16 21:18:41,764 [DEBUG] (utils.py #22, cmd): Running command 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\fe_tflite_cli E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\deploy_cfg.json'
+2026-08-16 21:18:41,883 [DEBUG] (deploy_project.py #241, pushd): (pushd) Running in model
+2026-08-16 21:18:41,884 [DEBUG] (deploy_project.py #208, save_artifact): Saved json artifact 'input_desc.json' into E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\model
+2026-08-16 21:18:41,884 [DEBUG] (deploy_project.py #248, popd): (popd) cwd is now E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU
+2026-08-16 21:18:41,889 [DEBUG] (utils.py #22, cmd): Running command 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\ccodegen\c_codegen E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\compilation E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\compilation\src  '
+2026-08-16 21:18:41,931 [DEBUG] (utils.py #22, cmd): Running command 'vela --config D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\ccodegen\system_config.ini --system-config RA8P1 --memory-mode Shared_Sram --accelerator-config ethos-u55-256 --optimise Performance --output-dir E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\compilation\sub_0000__ARM_ETHOS_U55_C_CODEGEN  E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\compilation\sub_0000__ARM_ETHOS_U55_C_CODEGEN/model.tflite'
+2026-08-16 21:18:42,788 [DEBUG] (utils.py #22, cmd): Running command 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\ccodegen\vela_optimized_to_source E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU  '
+2026-08-16 21:18:42,853 [DEBUG] (utils.py #22, cmd): Running command 'D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\ruhmi\.venv\Lib\site-packages\mera\bin_utils\ccodegen\tflite_io_data E:\Renesas_Workspace\RA8P1\RA8P1_Test\RA8P1_Multicore_CPU0\conversion_results\converted\build\MCU\deploy_cfg.json'
+2026-08-16 21:18:42,911 [INFO] (deploy_model.py #378, main): SUCCESS, saved at E:/Renesas_Workspace/RA8P1/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/converted
+[2026-08-16 21:18:41.820] [info] Loading and converting TFLite model ... 
+[2026-08-16 21:18:41.821] [info] TFLite Model Version: 3
+[2026-08-16 21:18:41.829] [info] Converting to canonical ...
+[2026-08-16 21:18:41.836] [info] Converting to target IR ...
+[2026-08-16 21:18:41.840] [info] Dividing and exporting regions ...
+[2026-08-16 21:18:41.844] [info] Ethos-U support is enabled, matching patterns for target Ethos-U55
+[2026-08-16 21:18:41.870] [info] Model is fully captured to target ARM_ETHOS_U55
+>> src_dir: 
+"E:\\Renesas_Workspace\\RA8P1\\RA8P1_Test\\RA8P1_Multicore_CPU0\\conversion_results\\converted\\build\\MCU\\compilation\\src/"
+Warning: Input TensorFlow Lite network contains a zero length buffer (index = 0) which is semantically not empty. However, it will be treated as an empty buffer.
+
+Network summary for model
+Accelerator configuration               Ethos_U55_256
+System configuration                            RA8P1
+Memory mode                               Shared_Sram
+Accelerator clock                                 500 MHz
+Design peak SRAM bandwidth                       1.86 GB/s
+Design peak Off-chip Flash bandwidth             1.86 GB/s
+
+Total SRAM used                                 47.56 KiB
+Total Off-chip Flash used                       79.80 KiB
+
+CPU operators = 0 (0.0%)
+NPU operators = 47 (100.0%)
+
+Average SRAM bandwidth                           2.07 GB/s
+Input   SRAM bandwidth                           0.29 MB/batch
+Weight  SRAM bandwidth                           0.15 MB/batch
+Output  SRAM bandwidth                           0.15 MB/batch
+Total   SRAM bandwidth                           0.60 MB/batch
+Total   SRAM bandwidth            per input      0.60 MB/inference (batch size 1)
+
+Average Off-chip Flash bandwidth                 0.22 GB/s
+Input   Off-chip Flash bandwidth                 0.00 MB/batch
+Weight  Off-chip Flash bandwidth                 0.06 MB/batch
+Output  Off-chip Flash bandwidth                 0.00 MB/batch
+Total   Off-chip Flash bandwidth                 0.06 MB/batch
+Total   Off-chip Flash bandwidth  per input      0.06 MB/inference (batch size 1)
+
+Neural network macs                           4664654 MACs/batch
+
+[INFO] Success to execute the command

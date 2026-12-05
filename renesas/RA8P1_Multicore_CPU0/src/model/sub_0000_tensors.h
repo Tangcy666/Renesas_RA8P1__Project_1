@@ -1,0 +1,21 @@
+#ifndef __SUB_0000_TENSORS_H__
+#define __SUB_0000_TENSORS_H__
+
+#include <stddef.h>
+#include <stdint.h>
+#include "ethosu_common.h"
+
+extern const TensorInfo sub_0000_tensors[];
+extern const size_t sub_0000_tensors_count;
+
+#define kArenaSize_sub_0000 398560
+
+// Addresses for each input and output buffer inside of the arena
+extern const uint32_t sub_0000_address_serving_default_args_0;
+extern const uint32_t sub_0000_address_ultralytics_utils_export_litert__NormalizeCoords_ultralytics_nn_tasks_PoseModel_model_ultralytics_nn_modules_head_Pose_22_ultralytics_nn_modules_block_DFL_dfl_2_70488;
+extern const uint32_t sub_0000_address_ultralytics_utils_export_litert__NormalizeCoords_ultralytics_nn_tasks_PoseModel_model_ultralytics_nn_modules_head_Pose_22_47_quantized_70512;
+extern const uint32_t sub_0000_address_ultralytics_utils_export_litert__NormalizeCoords_ultralytics_nn_tasks_PoseModel_model_ultralytics_nn_modules_head_Pose_22_45_70507;
+extern const uint32_t sub_0000_address_ultralytics_utils_export_litert__NormalizeCoords_ultralytics_nn_tasks_PoseModel_model_ultralytics_nn_modules_head_Pose_22_40_quantized_70515;
+
+
+#endif // __SUB_0000_TENSORS_H__

@@ -1,0 +1,122 @@
+<view class="debug-container">
+  <view class="page-header">
+    <text class="page-title">MQTT调试</text>
+    <text class="page-subtitle">实时消息收发测试</text>
+  </view>
+
+  <view class="status-card">
+    <view class="status-indicator {{connected ? 'online' : (connecting ? 'connecting' : 'offline')}}">
+      <view class="indicator-dot"></view>
+      <text class="indicator-text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <view class="config-section">
+    <view class="section-header">
+      <view class="section-icon">🔗</view>
+      <text class="section-title">连接配置</text>
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">服务器</text>
+      <input class="input-field" placeholder="如: broker.emqx.io" placeholder-class="input-placeholder" value="{{host}}" bindinput="onHostInput" />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">端口</text>
+      <input class="input-field" placeholder="如: 8083" placeholder-class="input-placeholder" value="{{port}}" bindinput="onPortInput" type="number" />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">用户名</text>
+      <input class="input-field" placeholder="可选" placeholder-class="input-placeholder" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <input class="input-field" placeholder="可选" placeholder-class="input-placeholder" password value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+    
+    <button class="action-btn {{connected ? 'disconnect-btn' : 'connect-btn'}}" bindtap="onConnect" disabled="{{connecting}}">
+      <text class="btn-icon">{{connected ? '🔌' : '🔗'}}</text>
+      <text class="btn-text">{{connecting ? '连接中...' : (connected ? '断开连接' : '连接服务器')}}</text>
+    </button>
+  </view>
+
+  <view class="topics-section">
+    <view class="section-header">
+      <view class="section-icon">📥</view>
+      <text class="section-title">主题订阅</text>
+      <text class="section-badge" wx:if="{{subscribedTopics.length > 0}}">{{subscribedTopics.length}}</text>
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">订阅主题</text>
+      <input class="input-field" placeholder="输入主题名称" placeholder-class="input-placeholder" value="{{subscribeTopic}}" bindinput="onSubscribeTopicInput" />
+    </view>
+    
+    <button class="action-btn subscribe-btn" bindtap="onSubscribe">
+      <text class="btn-icon">📥</text>
+      <text class="btn-text">订阅主题</text>
+    </button>
+    
+    <view class="topics-list" wx:if="{{subscribedTopics.length > 0}}">
+      <view class="topic-item" wx:for="{{subscribedTopics}}" wx:key="*this">
+        <text class="topic-text">{{item}}</text>
+        <view class="topic-unsub" bindtap="onUnsubscribe" data-topic="{{item}}">✕</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="send-section">
+    <view class="section-header">
+      <view class="section-icon">📤</view>
+      <text class="section-title">发送消息</text>
+    </view>
+    
+    <view class="input-group">
+      <text class="input-label">发布主题</text>
+      <input class="input-field" placeholder="输入发布主题" placeholder-class="input-placeholder" value="{{publishTopic}}" bindinput="onPublishTopicInput" />
+    </view>
+    
+    <view class="input-group textarea-group">
+      <text class="input-label">消息内容</text>
+      <textarea class="textarea-field" placeholder="输入消息内容" placeholder-class="input-placeholder" value="{{publishMessage}}" bindinput="onPublishMessageInput" auto-height />
+    </view>
+    
+    <button class="action-btn send-btn" bindtap="onPublish">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">发送消息</text>
+    </button>
+  </view>
+
+  <view class="messages-section">
+    <view class="section-header">
+      <view class="section-icon">📨</view>
+      <text class="section-title">消息记录</text>
+      <text class="section-badge" wx:if="{{messages.length > 0}}">{{messages.length}}</text>
+      <view class="clear-btn" wx:if="{{messages.length > 0}}" bindtap="onClearMessages">清空</view>
+    </view>
+    
+    <scroll-view class="messages-list" scroll-y wx:if="{{messages.length > 0}}">
+      <view class="message-item {{item.type === 'received' ? 'received' : 'sent'}}" wx:for="{{messages}}" wx:key="index">
+        <view class="message-header">
+          <view class="message-tag {{item.type}}">
+            <text>{{item.type === 'received' ? '接收' : '发送'}}</text>
+          </view>
+          <text class="message-topic">{{item.topic}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <view class="message-body">
+          <text class="message-text">{{item.message}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📨</text>
+      <text class="empty-title">暂无消息</text>
+      <text class="empty-desc">发送或接收的消息将在这里显示</text>
+    </view>
+  </view>
+</view>

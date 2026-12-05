@@ -1,0 +1,30 @@
+# ---- 说明 ----
+# 按需求保留全部编译产物（Debug/Release/.pio build），便于直接烧录与复现。
+# 仅排除与构建无关的 IDE 缓存、会话日志与操作系统临时文件。
+
+# ---- e2 studio / Eclipse 工作区缓存 ----
+.metadata/
+.cache/
+
+# ---- 临时构建目录（脱敏重编译用，不入库）----
+.pio/build_clean/
+.pio/build_verify/
+
+# ---- 调试器会话日志 ----
+JLinkLog.log
+
+# ---- 操作系统 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 编辑器临时文件 ----
+*.swp
+*~
+
+# ---- 本地环境凭据（如自行填写，不纳入版本管理）----
+config.local.js
+secrets.h
+
+# ---- 本地工作记录（不纳入版本管理）----
+.workbuddy/

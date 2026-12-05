@@ -1,0 +1,275 @@
+digraph g {
+subgraph cluster_sub_0_ARM_ETHOS_U55{
+label = "sub_0_ARM_ETHOS_U55";
+color = red;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x128)[HW]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(7x128)[HW]</TD><TD PORT="bias" BGCOLOR="white">bias i32(7)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteFullyConnectedBias, DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043<FONT POINT-SIZE="8"><BR/>
+asymmetric_quantize_inputs = 0<BR/>
+fused_activation = NONE<BR/>
+keep_num_dims = 0<BR/>
+quantized_bias_type = dtype(Float32)<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x7)[HW]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_global_average_pooling2d_1_Mean_70042 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x7x3x128)[NHWC]</TD><TD PORT="axes" BGCOLOR="white">axes i32(2)[C]</TD></TR>
+<TR><TD COLSPAN="2" BORDER="0">TFLiteMean, DS_CNN_98x40_1_global_average_pooling2d_1_Mean_70042<FONT POINT-SIZE="8"><BR/>
+keep_dims = 0<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="2" BGCOLOR="white" PORT="out"> Output i8(1x128)[HW]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x13x5x128)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(128x1x1x128)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(128)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x13x5x128)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x13x5x128)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x128)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(128)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 2<BR/>
+stride_w = 2<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x7x3x128)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x7x3x128)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(128x1x1x128)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(128)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x7x3x128)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x49x20x16)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x16)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(16)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x49x20x16)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x98x40x1)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(16x3x3x1)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(16)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = SAME<BR/>
+stride_h = 2<BR/>
+stride_w = 2<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x49x20x16)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x49x20x16)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(32x1x1x16)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(32)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x49x20x32)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x49x20x32)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x32)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(32)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 2<BR/>
+stride_w = 2<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x25x10x32)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x25x10x32)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(64x1x1x32)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(64)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x25x10x64)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x25x10x64)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x64)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(64)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x25x10x64)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x25x10x64)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(64x1x1x64)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(64)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x25x10x64)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x25x10x64)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x64)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(64)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 2<BR/>
+stride_w = 2<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x13x5x64)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x13x5x64)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(128x1x1x64)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(128)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 0<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 0<BR/>
+padding = VALID<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x13x5x128)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x13x5x128)[NHWC]</TD><TD PORT="kernel" BGCOLOR="white">kernel i8(1x3x3x128)[OHWI]</TD><TD PORT="bias" BGCOLOR="white">bias i32(128)[C]</TD></TR>
+<TR><TD COLSPAN="3" BORDER="0">TFLiteQConv2dBias, DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038<FONT POINT-SIZE="8"><BR/>
+depth_multiplier = 1<BR/>
+dilation_h = 1<BR/>
+dilation_w = 1<BR/>
+fused_activation = RELU<BR/>
+is_depthwise = 1<BR/>
+padding = SAME<BR/>
+stride_h = 1<BR/>
+stride_w = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="3" BGCOLOR="white" PORT="out"> Output i8(1x13x5x128)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55GraphOutputs [shape=none, label=<<TABLE BGCOLOR="coral" BORDER="2">
+<TR><TD PORT="StatefulPartitionedCall_1_0_70044" BGCOLOR="white">StatefulPartitionedCall_1_0_70044 i8(1x7)[HW]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55Int32VecConstant_70000 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70000\ni32(2)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70001 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70001\ni32(7)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70003 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70003\ni32(128)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70005 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70005\ni32(128)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70007 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70007\ni32(128)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70009 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70009\ni32(128)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70011 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70011\ni32(128)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70013 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70013\ni32(64)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70015 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70015\ni32(64)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70017 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70017\ni32(64)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70019 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70019\ni32(64)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70021 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70021\ni32(32)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70023 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70023\ni32(32)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70025 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70025\ni32(16)[C]"];
+sub_0_ARM_ETHOS_U55Int32VecConstant_70027 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int32VecConstant, Int32VecConstant_70027\ni32(16)[C]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70002 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70002\ni8(7x128)[HW]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70004 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70004\ni8(128x1x1x128)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70006 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70006\ni8(1x3x3x128)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70008 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70008\ni8(128x1x1x128)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70010 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70010\ni8(1x3x3x128)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70012 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70012\ni8(128x1x1x64)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70014 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70014\ni8(1x3x3x64)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70016 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70016\ni8(64x1x1x64)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70018 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70018\ni8(1x3x3x64)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70020 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70020\ni8(64x1x1x32)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70022 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70022\ni8(1x3x3x32)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70024 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70024\ni8(32x1x1x16)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70026 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70026\ni8(1x3x3x16)[OHWI]"];
+sub_0_ARM_ETHOS_U55Int8VecConstant_70028 [shape=cylinder, fillcolor=antiquewhite, fontsize="12pt", style=filled, label="Int8VecConstant, Int8VecConstant_70028\ni8(16x3x3x1)[OHWI]"];
+sub_0_ARM_ETHOS_U55StatefulPartitionedCall_1_0_70044 [shape=none, label=<<TABLE BGCOLOR="gray90">
+<TR><TD PORT="input" BGCOLOR="white">input i8(1x7)[HW]</TD></TR>
+<TR><TD COLSPAN="1" BORDER="0">TFLiteSoftmax, StatefulPartitionedCall_1_0_70044<FONT POINT-SIZE="8"><BR/>
+beta = 1<BR/>
+</FONT></TD></TR>
+<TR><TD COLSPAN="1" BGCOLOR="white" PORT="out"> Output i8(1x7)[HW]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55serving_default_keras_tensor_0 [shape=none, label=<<TABLE BGCOLOR="coral" BORDER="2">
+<TR><TD BORDER="0">serving_default_keras_tensor_0</TD></TR>
+<TR><TD PORT="out" BGCOLOR="white" BORDER="1">Output i8(1x98x40x1)[NHWC]</TD></TR>
+</TABLE>>];sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043:out:s -> sub_0_ARM_ETHOS_U55StatefulPartitionedCall_1_0_70044:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_global_average_pooling2d_1_Mean_70042:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_global_average_pooling2d_1_Mean_70042:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038:input:n;
+sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039:input:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70000:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_global_average_pooling2d_1_Mean_70042:axes:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70001:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70003:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70005:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70007:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70009:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70011:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70013:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70015:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70017:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70019:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70021:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70023:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70025:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030:bias:n;
+sub_0_ARM_ETHOS_U55Int32VecConstant_70027:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029:bias:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70002:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_dense_1_MatMul_DS_CNN_98x40_1_dense_1_BiasAdd_70043:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70004:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_12_1_Relu_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_6_1_convolution_DS_CNN_98x40_1_batch_normalization_12_1_batchnorm_sub1_70041:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70006:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_11_1_Relu_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_5_1_depthwise_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_11_1_batchnorm_sub1_70040:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70008:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_10_1_Relu_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_5_1_convolution_DS_CNN_98x40_1_batch_normalization_10_1_batchnorm_sub1_70039:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70010:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_9_1_Relu_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_4_1_depthwise_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_9_1_batchnorm_sub1_70038:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70012:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_8_1_Relu_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_4_1_convolution_DS_CNN_98x40_1_batch_normalization_8_1_batchnorm_sub1_70037:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70014:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_7_1_Relu_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_3_1_depthwise_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_7_1_batchnorm_sub1_70036:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70016:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_6_1_Relu_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_3_1_convolution_DS_CNN_98x40_1_batch_normalization_6_1_batchnorm_sub1_70035:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70018:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_5_1_Relu_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_2_1_depthwise_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_5_1_batchnorm_sub1_70034:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70020:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_4_1_Relu_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_2_1_convolution_DS_CNN_98x40_1_batch_normalization_4_1_batchnorm_sub1_70033:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70022:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_3_1_Relu_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_2_depthwise_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_3_1_batchnorm_sub1_70032:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70024:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_2_1_Relu_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_2_convolution_DS_CNN_98x40_1_batch_normalization_2_1_batchnorm_sub1_70031:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70026:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_2_Relu_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_add_1_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_1_DS_CNN_98x40_1_depthwise_conv2d_1_depthwise_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_mul_DS_CNN_98x40_1_batch_normalization_1_2_batchnorm_sub1_70030:kernel:n;
+sub_0_ARM_ETHOS_U55Int8VecConstant_70028:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029:kernel:n;
+sub_0_ARM_ETHOS_U55StatefulPartitionedCall_1_0_70044:out:s -> sub_0_ARM_ETHOS_U55GraphOutputs:StatefulPartitionedCall_1_0_70044:n;
+sub_0_ARM_ETHOS_U55serving_default_keras_tensor_0:out:s -> sub_0_ARM_ETHOS_U55DS_CNN_98x40_1_re_lu_1_Relu_DS_CNN_98x40_1_batch_normalization_1_batchnorm_add_1_DS_CNN_98x40_1_conv2d_1_convolution_DS_CNN_98x40_1_batch_normalization_1_batchnorm_sub1_70029:input:n;
+}}

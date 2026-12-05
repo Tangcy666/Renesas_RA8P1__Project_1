@@ -1,0 +1,91 @@
+<view class="container">
+  <view class="bg-decoration">
+    <view class="glow glow-1"></view>
+    <view class="glow glow-2"></view>
+    <view class="glow glow-3"></view>
+    <view class="wave wave-1"></view>
+    <view class="wave wave-2"></view>
+  </view>
+
+  <view class="header">
+    <text class="title">多模态居家安全监护系统</text>
+    <view class="title-underline"></view>
+  </view>
+
+  <view class="status-bar">
+    <view class="status-left">
+      <view class="dot {{connected ? 'online' : 'offline'}}"></view>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <navigator url="/pages/env-data/env-data" class="menu-card">
+    <view class="card-shimmer"></view>
+    <view class="menu-icon env-icon">
+      <text class="icon-emoji">🌿</text>
+    </view>
+    <view class="menu-content">
+      <text class="menu-title">环境数据</text>
+      <text class="menu-desc">温湿度、光照</text>
+    </view>
+    <view class="menu-arrow">
+      <text class="arrow-text">›</text>
+    </view>
+  </navigator>
+
+  <navigator url="/pages/event-list/event-list" class="menu-card">
+    <view class="card-shimmer"></view>
+    <view class="menu-icon event-icon">
+      <text class="icon-emoji">⚠</text>
+    </view>
+    <view class="menu-content">
+      <text class="menu-title">事件查看</text>
+      <text class="menu-desc">跌倒等事件记录</text>
+    </view>
+    <view class="menu-badge" wx:if="{{alarmCount > 0}}">{{alarmCount}}</view>
+    <view class="menu-arrow">
+      <text class="arrow-text">›</text>
+    </view>
+  </navigator>
+
+  <navigator url="/pages/image-view/image-view" class="menu-card">
+    <view class="card-shimmer"></view>
+    <view class="menu-icon image-icon">
+      <text class="icon-emoji">📷</text>
+    </view>
+    <view class="menu-content">
+      <text class="menu-title">图像查看</text>
+      <text class="menu-desc">设备抓拍与历史图像</text>
+    </view>
+    <view class="menu-arrow">
+      <text class="arrow-text">›</text>
+    </view>
+  </navigator>
+
+  <navigator url="/pages/message-send/message-send" class="menu-card">
+    <view class="card-shimmer"></view>
+    <view class="menu-icon message-icon">
+      <text class="icon-emoji">💬</text>
+    </view>
+    <view class="menu-content">
+      <text class="menu-title">消息发送</text>
+      <text class="menu-desc">向设备发送文本消息</text>
+    </view>
+    <view class="menu-arrow">
+      <text class="arrow-text">›</text>
+    </view>
+  </navigator>
+
+  <!-- 事件弹窗 -->
+  <view class="alarm-popup-mask" wx:if="{{alarmPopup}}" bindtap="closeAlarmPopup">
+    <view class="alarm-popup popup-{{alarmPopup.type}}" catchtap="">
+      <view class="popup-icon-wrap popup-{{alarmPopup.type}}-icon">
+        <text class="popup-icon-text">{{alarmPopup.type === 'gas_leak' ? '🔥' : (alarmPopup.type === 'fire' ? '🔥' : (alarmPopup.type === 'alarm' ? '🚨' : (alarmPopup.type === 'break' ? '💥' : (alarmPopup.type === 'move' ? '📦' : (alarmPopup.type === 'light_high' ? '☀' : (alarmPopup.type === 'temp_outside' ? '🌡' : (alarmPopup.type === 'sos' ? '🆘' : '⚠')))))))}}</text>
+      </view>
+      <text class="popup-title">事件提醒</text>
+      <text class="popup-desc">{{alarmPopup.text}}</text>
+      <text class="popup-time">{{alarmPopup.time}}</text>
+      <view class="popup-btn" bindtap="closeAlarmPopup">知道了</view>
+    </view>
+  </view>
+</view>

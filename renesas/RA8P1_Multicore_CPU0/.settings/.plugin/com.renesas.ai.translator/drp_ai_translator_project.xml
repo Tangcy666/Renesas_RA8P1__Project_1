@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<DrpAiTranslatorProjectSettings>
+    <ProjectSettingsInfo>
+        <name>RA8P1_Multicore_CPU0</name>
+        <framework>2</framework>
+        <modelfile>E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite</modelfile>
+        <output_directory>conversion_results</output_directory>
+        <docker_image_name>Unused property</docker_image_name>
+        <PytorchSettingInfo>
+            <configuration_type>false</configuration_type>
+            <configuration_file/>
+            <modelname/>
+            <model_weight/>
+            <input_layer_shape/>
+        </PytorchSettingInfo>
+    </ProjectSettingsInfo>
+    <DRP-AI_TVMSettingInfo>
+        <TransSettingInfo>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n_int8_io.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n_int8_io.tflite_trans_config.json</item>
+            <item key="E:/RA8P1_Test/RA8P1_Multicore_CPU0/yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256_fixed_notrans.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolov8n-pose_int8_io_256x192_fixed_notrans.tflite">conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256x192_fixed_notrans.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolo11n_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo11n_int8.tflite_trans_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n_int8.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\MoveNet_Lightning_INT8_full_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8_full_int8.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256_fixed.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256_fixed_notrans_truncated.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256_fixed_notrans_truncated.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolo11n.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo11n.onnx_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\MoveNet-Lightning-INT8-TFLite.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet-Lightning-INT8-TFLite.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256_fixed_notrans.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_256x320_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_256x320_int8.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\MoveNet_Lightning_INT8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8.tflite_trans_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose_full_integer_quant.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_full_integer_quant.tflite_trans_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo-fastest_192_face_v4.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo-fastest_192_face_v4.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo-fastest_192_face_v4.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo-fastest_192_face_v4.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\MoveNet_Lightning_INT8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\best_full_integer_quant.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/best_full_integer_quant.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_fixed.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256x192_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256x192_fixed_notrans.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite">conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_320x256_w8a16_full.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_320x256_w8a16_full.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\ds_cnn_model_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_m_quantized.tflite">conversion_results/conversion_tool_settings/ds_cnn_m_quantized.tflite_trans_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose-drpai.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose-drpai.onnx_trans_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\movenet_lightning_dyn.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/movenet_lightning_dyn.tflite_trans_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256_fixed.tflite_trans_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\movenet_lightning_dyn.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/movenet_lightning_dyn.tflite_trans_config.json</item>
+        </TransSettingInfo>
+        <QuantizationSetting>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n_int8_io.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n_int8_io.tflite_quant_config.json</item>
+            <item key="E:/RA8P1_Test/RA8P1_Multicore_CPU0/yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256_fixed_notrans.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolov8n-pose_int8_io_256x192_fixed_notrans.tflite">conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256x192_fixed_notrans.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolo11n_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo11n_int8.tflite_quant_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose.onnx_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n_int8.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\MoveNet_Lightning_INT8_full_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8_full_int8.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256_fixed.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256_fixed_notrans_truncated.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256_fixed_notrans_truncated.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolo11n.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo11n.onnx_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\MoveNet-Lightning-INT8-TFLite.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet-Lightning-INT8-TFLite.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256_fixed_notrans.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_256x320_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_256x320_int8.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\MoveNet_Lightning_INT8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8.tflite_quant_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose_full_integer_quant.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_full_integer_quant.tflite_quant_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo-fastest_192_face_v4.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo-fastest_192_face_v4.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo-fastest_192_face_v4.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo-fastest_192_face_v4.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolo26n-pose_int8_io_320x256.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_int8_io_320x256.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\MoveNet_Lightning_INT8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/MoveNet_Lightning_INT8.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\best_full_integer_quant.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/best_full_integer_quant.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_fixed.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_256x192_fixed_notrans.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_256x192_fixed_notrans.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_model_int8.tflite">conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\yolo26n-pose_320x256_w8a16_full.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose_320x256_w8a16_full.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\ds_cnn_model_int8.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/ds_cnn_model_int8.tflite_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\ds_cnn_m_quantized.tflite">conversion_results/conversion_tool_settings/ds_cnn_m_quantized.tflite_quant_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\yolo26n-pose-drpai.onnx">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolo26n-pose-drpai.onnx_quant_config.json</item>
+            <item key="E:\Renesas_Workspace\RA8P1\RA8P1_Test\movenet_lightning_dyn.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/movenet_lightning_dyn.tflite_quant_config.json</item>
+            <item key="E:\RA8P1_Test\yolov8n-pose_int8_io_320x256_fixed.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/yolov8n-pose_int8_io_320x256_fixed.tflite_quant_config.json</item>
+            <item key="E:\Renesas Workspace\RA8P1\RA8P1_Test\movenet_lightning_dyn.tflite">E:/RA8P1_Test/RA8P1_Multicore_CPU0/conversion_results/conversion_tool_settings/movenet_lightning_dyn.tflite_quant_config.json</item>
+        </QuantizationSetting>
+    </DRP-AI_TVMSettingInfo>
+</DrpAiTranslatorProjectSettings>
