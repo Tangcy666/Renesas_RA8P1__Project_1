@@ -1,5 +1,7 @@
 # 闻瞳知安 — 基于 RA8P1 的多模态居家安全监护系统
 
+[English](README.en.md) | **简体中文**
+
 面向独居人群居家安全场景的多模态感知与告警系统。以瑞萨 RA8P1 双核异构 MCU 为控制核心，融合视觉姿态估计、声学事件识别、声源方位估计与环境传感四类感知通道，通过 MQTT 消息总线贯通 ESP8266 通信网关、微信小程序客户端与串口屏本地终端，实现对跌倒、燃气泄漏、火灾、玻璃破损、异常位移等风险的实时监测、分级告警与远程干预。
 
 ---
@@ -413,7 +415,7 @@ e² studio 导入 `renesas/` 目录，工作区含三个工程：
 
 双核一次性烧录：使用 `RA8P1_Multicore_CPU1 Debug_Multicore Launch Group.launch`。
 
-仓库已包含 `Debug/` 编译产物（`.elf` / `.map` / `.srec` / `.rpd`），可直接烧录验证。重新构建需 e² studio 2025-12、FSP 6.4.0 与 RA8P1 器件包（`R7KA8P1KF`）。
+仓库已包含 `Debug/` 编译产物（`.elf` / `.map` / `.srec` / `.rpd`），可直接烧录验证。重新构建需 e² studio 2025-12、FSP 6.4.0 与 RA8P1 器件包（`R7KA8P1KFLCAC`）。
 
 **注意**：`Debug/compile_commands.json` 内嵌原始开发机的绝对路径（`D:/Renesas/RA/e2studio_v2025-12_fsp_v6.4.0/...`、`E:/Renesas_Workspace/...`）。在不同机器上构建时，e² studio 会在首次编译时重新生成该文件，但若静态分析工具（clangd、IntelliSense）报路径错误，需手动触发一次构建或删除该文件。
 
