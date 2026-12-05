@@ -54,7 +54,7 @@
 
 | 类别 | 器件 | 接口 | 关键参数 |
 |---|---|---|---|
-| 主控 | R7KA8P1KF（Cortex-M85 1 GHz + Cortex-M33 250 MHz） | — | 内置 Ethos-U55 NPU |
+| 主控 | R7KA8P1KFLCAC（Cortex-M85 1 GHz + Cortex-M33 250 MHz） | — | 1 MB MRAM / 2 MB ECC SRAM，内置 Ethos-U55 NPU（256 GOPS @500 MHz） |
 | 图像传感 | OV5640 | MIPI-CSI2 / I²C | 输出 256×192 @ 7.5 fps |
 | 声学采集 | INMP441 ×2 | I²S | 16 kHz / 16 bit 双通道同步采样 |
 | 音频回放 | PCM5102 | I²S | TTS 语音提示 |
@@ -297,9 +297,9 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 
 | 目录 | 技术栈 | 说明 |
 |---|---|---|
-| `renesas/` | e² studio + FSP 6.x | RA8P1 双核工程（3 个子工程） |
-| `esp8266/` | PlatformIO + Arduino | 通信网关固件 |
-| `wxapp/` | 原生微信小程序 | 客户端，10 个页面 |
+| `renesas/` | e² studio 2025-12 + FSP 6.4.0（LLVM ATfE 21.1.1） | RA8P1 双核工程（3 个子工程） |
+| `esp8266/` | PlatformIO Core 6.2.0 + Arduino（espressif8266 4.2.1） | 通信网关固件 |
+| `wxapp/` | 原生微信小程序（基础库 3.16.1） | 客户端，10 个页面 |
 | `hmi/` | DGUS / T5L | 串口屏 UI 工程 |
 | `docs/` | — | 协议与开发说明 |
 
@@ -365,9 +365,45 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 
 ---
 
-## 7. 部署与构建
+## 7. 开发环境
 
-### 7.1 瑞萨工程
+### 7.1 环境规格
+
+以下版本取自工程构建元数据（`.cproject`、`compile_commands.json`、`fsp_version.h`）与本机实际安装记录，非估计值。
+
+**瑞萨侧**
+
+| 组件 | 版本 | 说明 |
+|---|---|---|
+| e² studio | 2025-12 | Eclipse 2025-06 / CDT 12.1 基线 |
+| FSP | 6.4.0 | `FSP_VERSION_MAJOR/MINOR/PATCH = 6/4/0` |
+| 编译器 | LLVM for ARM ATfE 21.1.1 | `toolchain.id = clang_arm` |
+| 编译目标 | `arm-none-eabi` / `cortex-m85` / thumb / hard-float | 由 `-mcpu=cortex-m85` 指定 |
+| C 标准 | C99 | `-std=c99` |
+| 优化级别 | `-Og`（Debug 配置） | Debug 构建保持可调试性 |
+| 调试器 | SEGGER J-Link 9.14a | 随 FSP 6.4.0 配套 |
+| 安装路径 | `D:\Renesas\RA\e2studio_v2025-12_fsp_v6.4.0\` | 工程内绝对路径引用 |
+
+> **工具链说明**：FSP 6.4.0 官方同时提供 Arm GNU Toolchain 13.2 与 LLVM Embedded Toolchain for Arm 21.1.1。本项目选用 **LLVM/Clang**，未使用 GCC。二者在优化行为与警告诊断上存在差异，若改用 GCC 需重新校验编译结果。自 FSP 6.3.0 起，LLVM 在 RA8 系列的默认优化级别为 `-Os`（等效 GCC 的 `-O2`），本项目 Debug 配置显式指定 `-Og`。
+
+**ESP8266 侧**
+
+| 组件 | 版本 |
+|---|---|
+| PlatformIO Core | 6.2.0 |
+| 平台 | espressif8266 4.2.1 |
+| Arduino 框架 | framework-arduinoespressif8266 3.30102.0 |
+| 编译器 | toolchain-xtensa 2.100300.220621 |
+| MQTT 库 | knolleary/PubSubClient 2.8 |
+
+**小程序侧**
+
+| 组件 | 版本 |
+|---|---|
+| 基础库 | 3.16.1（`project.config.json`） |
+| MQTT 客户端 | mqtt.js（`utils/mqtt.min.js`，WebSocket 传输） |
+
+### 7.2 瑞萨工程构建
 
 e² studio 导入 `renesas/` 目录，工作区含三个工程：
 
@@ -377,9 +413,11 @@ e² studio 导入 `renesas/` 目录，工作区含三个工程：
 
 双核一次性烧录：使用 `RA8P1_Multicore_CPU1 Debug_Multicore Launch Group.launch`。
 
-仓库已包含 `Debug/` 编译产物（`.elf` / `.map` / `.srec` / `.rpd`），可直接烧录验证；重新构建需 FSP 6.x 与 RA8P1 器件包。
+仓库已包含 `Debug/` 编译产物（`.elf` / `.map` / `.srec` / `.rpd`），可直接烧录验证。重新构建需 e² studio 2025-12、FSP 6.4.0 与 RA8P1 器件包（`R7KA8P1KF`）。
 
-### 7.2 ESP8266 网关
+**注意**：`Debug/compile_commands.json` 内嵌原始开发机的绝对路径（`D:/Renesas/RA/e2studio_v2025-12_fsp_v6.4.0/...`、`E:/Renesas_Workspace/...`）。在不同机器上构建时，e² studio 会在首次编译时重新生成该文件，但若静态分析工具（clangd、IntelliSense）报路径错误，需手动触发一次构建或删除该文件。
+
+### 7.3 ESP8266 网关构建
 
 ```bash
 cd esp8266
@@ -389,9 +427,9 @@ pio run -e esp12e -t upload    # 烧录
 pio device monitor -b 115200   # 串口监视
 ```
 
-目标板：`esp12e`（ESP-12E），框架 Arduino，依赖 `knolleary/PubSubClient@^2.8`。
+目标板 `esp12e`（ESP-12E），框架 Arduino。`platformio.ini` 中 `build_flags` 设置 `MQTT_MAX_PACKET_SIZE=4300`，用于支撑 JPEG 分帧传输。
 
-### 7.3 微信小程序
+### 7.4 微信小程序
 
 微信开发者工具导入 `wxapp/`，在 `utils/config.js` 填写 Broker 地址与凭据。
 
@@ -408,7 +446,7 @@ pio device monitor -b 115200   # 串口监视
 | `message-send` | 下行消息下发 |
 | `mqtt-debug` | MQTT 调试面板 |
 
-### 7.4 串口屏
+### 7.5 串口屏
 
 DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并下载至屏幕 Flash。屏幕通过变量地址 `t0`（时间）、系统状态、消息三个字符串变量与 MCU 交互，协议格式为 `id.txt="content"\xFF\xFF\xFF`。
 
