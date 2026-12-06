@@ -1,4 +1,4 @@
-# WenTong ZhiAn — Multimodal Home Safety Monitoring System on RA8P1
+# Multimodal Home Safety Monitoring System on RA8P1
 
 **English** | [简体中文](README.md)
 
@@ -504,8 +504,6 @@ The default SMS number in `renesas/` (`g_data.c`) is the sample value `131000000
 ---
 
 ## 10. License and Notices
-
-This project is an entry for the 2026 Information Technology Frontier Challenge (Renesas Cup).
 
 Within the `renesas/` directory, the `ra/` subdirectory and portions of `model/model.h` and `model_dscnn/` are copyright Renesas Electronics Corporation, EdgeCortix Inc., Arm Limited, and The TensorFlow Authors, and are distributed under the Apache License 2.0 together with the respective accompanying terms. Read the license headers in the corresponding files before use.
 

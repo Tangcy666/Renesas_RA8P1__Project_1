@@ -1,4 +1,4 @@
-# 闻瞳知安 — 基于 RA8P1 的多模态居家安全监护系统
+# 基于 RA8P1 的多模态居家安全监护系统
 
 [English](README.en.md) | **简体中文**
 
@@ -502,8 +502,6 @@ DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并
 ---
 
 ## 10. 许可与声明
-
-本项目为 2026 年信息科技前沿专题赛（瑞萨杯）参赛作品。
 
 `renesas/` 目录中的 `ra/` 子目录与 `model/model.h`、`model_dscnn/` 部分文件版权归 Renesas Electronics Corporation、EdgeCortix Inc.、Arm Limited 与 The TensorFlow Authors 所有，分别遵循 Apache License 2.0 及各自随附条款。使用前请阅读相应文件头部的许可声明。
 
