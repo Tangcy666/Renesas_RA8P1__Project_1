@@ -466,10 +466,21 @@ DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并
 | `esp8266/src/main.cpp` | `YOUR_MQTT_USERNAME` | MQTT 用户名 |
 | `esp8266/src/main.cpp` | `YOUR_MQTT_PASSWORD` | MQTT 密码 |
 | `wxapp/utils/config.js` | 同上 | 小程序端配置 |
+| `wxapp/project.config.json` | `touristappid` | 小程序 AppID，替换为自有 AppID 方可上传 |
 
 **注意**：仓库内的 `esp8266/.pio/build/` 固件产物基于占位符编译，直接烧录无法联网，须先填写凭据并重新构建。
 
 `renesas/` 中 `g_data.c` 的默认短信号码为示例值 `13100000000`，运行时可经小程序 `device-config` 页面或 `THR` 指令下发实际号码。
+
+### 关于小程序 AppID
+
+`wxapp/project.config.json` 的 `appid` 字段已置为 `touristappid`（微信开发者工具游客模式标识），可直接导入运行与调试，但无法上传发布。替换为自有 AppID 的步骤：
+
+1. 登录 [微信公众平台](https://mp.weixin.qq.com)，进入「开发 → 开发管理 → 开发设置」获取 AppID
+2. 修改 `wxapp/project.config.json` 中的 `appid` 字段
+3. 重新导入微信开发者工具
+
+**说明**：AppID 是应用的公开标识符，本身不构成安全风险——微信官方明确其可公开使用，真正的密钥是 AppSecret，且必须仅保存在服务端。本项目未使用任何服务端接口，因此仓库内不含 AppSecret。此处置为占位符的目的是避免他人误用本项目所属的 AppID。
 
 ---
 

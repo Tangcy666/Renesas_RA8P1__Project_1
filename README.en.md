@@ -468,10 +468,21 @@ All sensitive credentials in this repository have been replaced with placeholder
 | `esp8266/src/main.cpp` | `YOUR_MQTT_USERNAME` | MQTT username |
 | `esp8266/src/main.cpp` | `YOUR_MQTT_PASSWORD` | MQTT password |
 | `wxapp/utils/config.js` | Same as above | Mini Program configuration |
+| `wxapp/project.config.json` | `touristappid` | Mini Program AppID; replace with your own to upload |
 
 **Note**: The firmware artifact under `esp8266/.pio/build/` was compiled against the placeholders and will not connect to a network if flashed as-is. Fill in the credentials and rebuild first.
 
 The default SMS number in `renesas/` (`g_data.c`) is the sample value `13100000000`. Set the actual number at runtime via the `device-config` page in the Mini Program or through the `THR` command.
+
+### About the Mini Program AppID
+
+The `appid` field in `wxapp/project.config.json` is set to `touristappid`, the tourist-mode identifier recognised by WeChat DevTools. The project can be imported, run, and debugged directly, but cannot be uploaded or published. To use your own AppID:
+
+1. Sign in to [WeChat Official Platform](https://mp.weixin.qq.com) and open Development → Development Management → Development Settings to obtain your AppID
+2. Update the `appid` field in `wxapp/project.config.json`
+3. Re-import the project into WeChat DevTools
+
+**Note**: The AppID is a public application identifier and does not constitute a security risk — WeChat explicitly permits its public use. The actual secret is the AppSecret, which must remain server-side only. This project uses no server-side APIs and therefore contains no AppSecret. The placeholder is set to prevent others from inadvertently reusing this project's AppID.
 
 ---
 
