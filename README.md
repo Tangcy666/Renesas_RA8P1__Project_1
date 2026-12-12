@@ -136,6 +136,8 @@
 
 **多人支持**：状态机实例池预置 3 个独立实例，通过边界框中心 x 坐标进行跨帧目标匹配（最近邻关联），支持最多 3 人并行跌倒监测。
 
+> 模型结构、量化参数、转换链路与内存布局详见[第 4 章](#4-模型与转换)。
+
 ### 3.2 声学通道：事件分类与声源定位
 
 **特征提取**
@@ -183,6 +185,8 @@ DSCNN（Depthwise Separable CNN），INT8 量化，输入 3920 元素（98×40×
 
 **云台联动策略**：检测到异常高音量声学事件时，依据方位角驱动二维云台转向声源，触发视觉通道复核，形成「听—看」跨模态验证，显著降低单一通道误报率。
 
+> 模型结构、逐通道标准化参数与转换链路详见[第 4 章](#4-模型与转换)。
+
 ### 3.3 环境通道：多传感融合
 
 CPU1 以 100 ms 节拍轮询四类传感，融合判定环境风险。
@@ -222,9 +226,106 @@ CPU1 以 100 ms 节拍轮询四类传感，融合判定环境风险。
 
 ---
 
-## 4. 通信协议
+## 4. 模型与转换
 
-### 4.1 链路拓扑
+本章说明视觉与声学两个模型的结构、量化参数、转换链路与内存布局。工程内的推理代码由 RUHMI AI Compiler 自动生成，非手写实现。
+
+### 4.1 模型清单
+
+| 模型 | 任务 | 输入张量 | 输出 | 源文件 | 体积 |
+|---|---|---|---|---|---|
+| YOLOv8n-pose | 人体姿态估计 | NHWC `[1, 192, 256, 3]` int8 | 17 关键点 + 检测框 | `yolov8n-pose_int8_io_256x192_fixed_notrans.tflite` | 3.46 MB |
+| DS-CNN | 声学事件分类 | NHWC `[1, 98, 40, 1]` int8 | 7 类 logits | `ds_cnn_model_int8.tflite` | 92 KB |
+
+两个模型均为 **INT8 全整数量化**（`is_quantized: true`），权重与激活均为 int8，不依赖浮点回退。
+
+### 4.2 转换链路
+
+模型经由瑞萨 **RUHMI AI Compiler** 转换为 NPU 可执行的命令流，调用入口为 e² studio 插件 `renesas_aicompiler_caller/cli.py`。
+
+| 组件 | 版本 | 作用 |
+|---|---|---|
+| mera | 2.6.0+pkg.4815 | 模型解析、算子切分（NPU / Host CPU） |
+| ethos-u-vela | 4.2.0 | 编译为 Ethos-U55 命令流 |
+| tflite | 2.18.0 | TFLite 解析后端 |
+| onnx | 1.17.0 | ONNX 解析后端（本项目未使用） |
+| 目标加速器 | ethos-u55 | — |
+
+处理流程：
+
+```
+TFLite(INT8)
+  → mera 解析计算图，判定算子归属（NPU 可加速 / 需 Host CPU 回退）
+  → Vela 编译为 NPU 命令流，计算 arena 需求
+  → 生成 sub_XXXX_command_stream.c / sub_XXXX_model_data.c / sub_XXXX_invoke.c
+```
+
+转换记录保存在 `RA8P1_Multicore_CPU0/conversion_results/`，含完整日志与中间配置，可用于复现。
+
+### 4.3 张量量化参数
+
+**YOLOv8n-pose**
+
+| 项 | 输入 | 输出 |
+|---|---|---|
+| scale | 0.00389302 | 0.00587358 |
+| zero_point | −128 | −119 |
+| dtype | int8 | int8 |
+
+输入量化公式：`q = round((rgb / 255) / scale) + zero_point`，即先将 8 bit RGB 归一化至 [0, 1]，再按量化参数转换为 int8。实现见 `src/model/model.c`。
+
+**DS-CNN**
+
+| 项 | 输入 | 输出 |
+|---|---|---|
+| scale | 0.03136763349175453 | 0.00390625 |
+| zero_point | 9 | −128 |
+
+输入量化公式：`q = round(x / scale) + zero_point`，其中 `x` 为逐通道标准化后的 log-Mel 值：
+
+```
+x' = (x − mean[i]) / std[i]     i ∈ [0, 39]
+```
+
+40 组逐通道 `mean` / `std` 常数内置于 `src/Hardware/inmp441_i2s.c`，原始参数见 `json/normalization_params.json`。标准化在特征域进行，而非全局归一化，用于消除各 Mel 频带的静态偏置差异。
+
+### 4.4 NPU 内存布局
+
+| 模型 | 子图 | 执行单元 | 权重 | Arena | 存放方式 |
+|---|---|---|---|---|---|
+| YOLO | `sub_0000` | Ethos-U55 NPU | 2,923,200 B | 398,560 B | W25Q256 @`0x000000` → 启动时载入 SDRAM |
+| YOLO | `sub_0001` | Cortex-M85（Host） | — | 9 B | 编译内嵌（`compute_sub_0001.c`） |
+| YOLO | `sub_0002` | Ethos-U55 NPU | 6,352 B | 1,342,656 B | `.sdram_from_flash` 段 |
+| DS-CNN | `sub_0000` | Ethos-U55 NPU | 77,312 B | 48,704 B | 编译内嵌常量数组 |
+
+**YOLO 权重不驻留 Flash 执行。** `Model_Init()` 以 4 KB 为单位，将 2.79 MB 权重从 W25Q256 搬运至 SDRAM 的 `.sdram_nocache` 区（避免与 D-Cache 一致性维护冲突），再由 NPU 直接读取。此设计使 Flash 容量不受 NPU arena 挤压，代价是约 2.8 MB SDRAM 常驻占用。
+
+**YOLO 被切分为三段执行。** Vela 将 Ethos-U55 无法加速的算子剥离至主机端，形成 `NPU → Host CPU → NPU` 的交错结构。其中 `sub_0001` 即主机端计算段，其 C 实现位于 `compute_sub_0001.c`，由 `Model_Run` 在两次 NPU 调用之间同步执行：
+
+| 子图 | 承接算子 | 说明 |
+|---|---|---|
+| `sub_0000` | Backbone / Neck | 卷积主干与特征融合，NPU 加速 |
+| `sub_0001` | `NormalizeCoords` + `DFL` | 坐标归一化与 Distribution Focal Loss，这两个算子在 Ethos-U55 上无对应指令，回退 Cortex-M85 执行；张量尺寸 `[1,4,16,1008]`，计算本身极轻，arena 仅 9 B |
+| `sub_0002` | Pose Head 剩余部分 | 回 NPU 完成最终输出 |
+
+DS-CNN 结构简单，全部算子均可映射至 NPU，编译为单一子图。
+
+NPU arena 合计约 1.71 MB，全部位于外部 SDRAM（W9812G2KB，64 MB）。
+
+### 4.5 部署约束
+
+| 约束 | 说明 |
+|---|---|
+| 输入尺寸对齐 | YOLO 固定接受 256×192（宽×高）。摄像头 CEU 直接输出该分辨率，代码按无 letterbox 方式将整帧送入网络，故不涉及坐标逆变换 |
+| 音频片段长度 | DS-CNN 期望 98 帧 × 40 Mel，对应 16000 采样点（1 s @ 16 kHz）。环形缓冲按此长度切片 |
+| 替换模型 | 需重新执行 RUHMI 转换，并同步更新 `model/model.h`、`model_dscnn/model.h` 中的 scale / zero_point 宏，否则后处理数值全错 |
+| 算子回退 | 若新模型引入 Ethos-U55 不支持的算子，Vela 会回退至 Host CPU 执行，推理时延显著上升，需实测确认 |
+
+---
+
+## 5. 通信协议
+
+### 5.1 链路拓扑
 
 | 链路 | 物理层 | 协议 | 端口 |
 |---|---|---|---|
@@ -235,14 +336,14 @@ CPU1 以 100 ms 节拍轮询四类传感，融合判定环境风险。
 
 ESP8266 承担协议转换职责：串口侧接收 `mqtt:<payload>` 前缀行并发布至 Broker；Broker 下行消息直接透传至串口。此设计使 MCU 侧无需实现 TLS 与 TCP/IP 栈，降低资源占用与集成复杂度。
 
-### 4.2 主题定义
+### 5.2 主题定义
 
 | 方向 | 主题 | 载荷 |
 |---|---|---|
 | 上行 | `esp8266/tx` | 环境数据、事件、图像分帧 |
 | 下行 | `esp8266/rx` | 阈值配置、上报间隔、查询指令 |
 
-### 4.3 报文格式
+### 5.3 报文格式
 
 **环境数据上报**
 
@@ -293,9 +394,9 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 
 ---
 
-## 5. 软件架构
+## 6. 软件架构
 
-### 5.1 工程组成
+### 6.1 工程组成
 
 | 目录 | 技术栈 | 说明 |
 |---|---|---|
@@ -305,7 +406,7 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 | `hmi/` | DGUS / T5L | 串口屏 UI 工程 |
 | `docs/` | — | 协议与开发说明 |
 
-### 5.2 模块划分
+### 6.2 模块划分
 
 **CPU0（`renesas/RA8P1_Multicore_CPU0/src/`）**
 
@@ -339,7 +440,7 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 | 业务 | `Software/g_data.c` | 配置与运行态数据 |
 | | `hal_entry.c` | 主状态机（564 行） |
 
-### 5.3 CPU1 主循环时序
+### 6.3 CPU1 主循环时序
 
 主循环采用「100 ms 基准节拍 + 事件驱动」混合模型：
 
@@ -352,7 +453,7 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 
 ---
 
-## 6. 关键指标
+## 7. 关键指标
 
 | 指标 | 实测值 | 条件 |
 |---|---|---|
@@ -367,9 +468,9 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 
 ---
 
-## 7. 开发环境
+## 8. 开发环境
 
-### 7.1 环境规格
+### 8.1 环境规格
 
 以下版本取自工程构建元数据（`.cproject`、`compile_commands.json`、`fsp_version.h`）与本机实际安装记录，非估计值。
 
@@ -405,7 +506,7 @@ JPEG 图像经分帧封装，单帧载荷上限受 `MQTT_MAX_PACKET_SIZE = 4300`
 | 基础库 | 3.16.1（`project.config.json`） |
 | MQTT 客户端 | mqtt.js（`utils/mqtt.min.js`，WebSocket 传输） |
 
-### 7.2 瑞萨工程构建
+### 8.2 瑞萨工程构建
 
 e² studio 导入 `renesas/` 目录，工作区含三个工程：
 
@@ -419,7 +520,7 @@ e² studio 导入 `renesas/` 目录，工作区含三个工程：
 
 **注意**：`Debug/compile_commands.json` 内嵌原始开发机的绝对路径（`D:/Renesas/RA/e2studio_v2025-12_fsp_v6.4.0/...`、`E:/Renesas_Workspace/...`）。在不同机器上构建时，e² studio 会在首次编译时重新生成该文件，但若静态分析工具（clangd、IntelliSense）报路径错误，需手动触发一次构建或删除该文件。
 
-### 7.3 ESP8266 网关构建
+### 8.3 ESP8266 网关构建
 
 ```bash
 cd esp8266
@@ -431,7 +532,7 @@ pio device monitor -b 115200   # 串口监视
 
 目标板 `esp12e`（ESP-12E），框架 Arduino。`platformio.ini` 中 `build_flags` 设置 `MQTT_MAX_PACKET_SIZE=4300`，用于支撑 JPEG 分帧传输。
 
-### 7.4 微信小程序
+### 8.4 微信小程序
 
 微信开发者工具导入 `wxapp/`，在 `utils/config.js` 填写 Broker 地址与凭据。
 
@@ -448,13 +549,13 @@ pio device monitor -b 115200   # 串口监视
 | `message-send` | 下行消息下发 |
 | `mqtt-debug` | MQTT 调试面板 |
 
-### 7.5 串口屏
+### 8.5 串口屏
 
 DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并下载至屏幕 Flash。屏幕通过变量地址 `t0`（时间）、系统状态、消息三个字符串变量与 MCU 交互，协议格式为 `id.txt="content"\xFF\xFF\xFF`。
 
 ---
 
-## 8. 凭据配置
+## 9. 凭据配置
 
 为便于公开分享，仓库内所有敏感凭据已替换为占位符。部署前须自行填写：
 
@@ -484,7 +585,7 @@ DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并
 
 ---
 
-## 9. 目录说明
+## 10. 目录说明
 
 ```
 .
@@ -493,11 +594,13 @@ DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并
 │   ├── RA8P1_Multicore_CPU0/   主核（视觉 + 声学）
 │   │   ├── src/Hardware/       外设驱动
 │   │   ├── src/Software/       算法与基础设施
-│   │   ├── src/model/          YOLOv8n-pose 推理与跌倒状态机
-│   │   ├── src/model_dscnn/    DSCNN 推理
+│   │   ├── src/model/          YOLOv8n-pose 推理（NPU + Host 三段式）
+│   │   ├── src/model_dscnn/    DSCNN 推理（单 NPU 子图）
+│   │   ├── conversion_results/ RUHMI 转换日志与中间配置
+│   │   ├── json/               量化与标准化参数
 │   │   └── ra/                 FSP 与 CMSIS-DSP/NN 库
 │   ├── RA8P1_Multicore_CPU1/   从核（环境 + 告警）
-│   ├── *.tflite                模型原始文件
+│   ├── *.tflite                模型原始文件（INT8）
 │   └── 短信发送中文.txt          ML307C UCS2 编码调试记录
 ├── esp8266/                    通信网关（PlatformIO）
 │   └── src/
@@ -512,7 +615,7 @@ DGUS 工具打开 `hmi/Renesas.HMI`，字库 `中文.zi`、`时间.zi` 需一并
 
 ---
 
-## 10. 许可与声明
+## 11. 许可与声明
 
 `renesas/` 目录中的 `ra/` 子目录与 `model/model.h`、`model_dscnn/` 部分文件版权归 Renesas Electronics Corporation、EdgeCortix Inc.、Arm Limited 与 The TensorFlow Authors 所有，分别遵循 Apache License 2.0 及各自随附条款。使用前请阅读相应文件头部的许可声明。
 
